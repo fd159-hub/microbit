@@ -94,3 +94,6 @@ L04實體需GND與P0觸碰；L05群組108，送出與接收分開，實體需兩
 
 ## L7～L12 學習盲點補強
 新增 learning-aids.js／learning-aids.css，包含 L8 進階，共11種互動補給，保留 L11 既有且／或教具。各步驟以按鈕展開，不寫入作品、教師進度或學生作答。逐課分析與課堂使用方式見 [learning-review.md](learning-review.md)。
+
+## 聚焦逐幕演示
+L7起的補強教具改為「看一幕、動一下」：每幕一個主要操作、一句提示；長篇原理只在最後一幕收合的教師說明中出現。使用 focus-scenes.js 定義情境、focus-player.js 顯示圖像；learning-aids.js 保留模型、步驟配置及教師補充。L11 且／或也共用逐幕播放器。新增 node backend/verify-focus.cjs 檢查13種演示。
