@@ -107,5 +107,8 @@ files['/teacher-catalog.js']='teacher-catalog.js';
 files['/teacher-client.js']='teacher-client.js';
 files['/teacher.js']='teacher.js';
 files['/teacher-lesson.js']='teacher-lesson.js';
+files['/concept-aids.js']='concept-aids.js';
+files['/concept-aids.css']='concept-aids.css';
+files['/teacher-snapshots.js']='teacher-snapshots.js';
 const mime = {'.svg':'image/svg+xml','.png':'image/png','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 http.createServer((req,res)=>{const name=files[decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname)];if(!name){res.writeHead(404);res.end('Not found');return;}fs.readFile(path.join(__dirname,name),(err,data)=>{if(err){res.writeHead(500);res.end('Read error');return;}res.writeHead(200,{'Content-Type':mime[path.extname(name)] || 'application/octet-stream','Cache-Control':'no-store'});res.end(data);});}).listen(4173,'127.0.0.1',()=>console.log('Local: http://127.0.0.1:4173'));
