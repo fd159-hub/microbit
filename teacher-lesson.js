@@ -3,7 +3,7 @@
     const query=new URLSearchParams(location.search),active=!!root.TEACHER_CONFIG?.hosted&&root.TEACHER_CONFIG.page==='lesson';
     if(!active){root.TeacherLesson={active:false};return;}
     // Apps Script 舊頁可能仍含上一版內嵌 CSS；與本版工具一起載入相符的外觀。
-    const teacherStyle=document.createElement('link');teacherStyle.rel='stylesheet';teacherStyle.href='https://fd159-hub.github.io/microbit/teacher-mode.css?v=header-20261204-2';document.head.append(teacherStyle);
+    const teacherStyle=document.createElement('link');teacherStyle.rel='stylesheet';teacherStyle.href='https://fd159-hub.github.io/microbit/teacher-mode.css?v=header-20261204-3';document.head.append(teacherStyle);
     const term=root.TEACHER_CONFIG.term||'上',year=Number(root.TEACHER_CONFIG.year),classId=root.TEACHER_CONFIG.classId,valid=TeacherCatalog.validScope(year,classId,term)&&TeacherCatalog.courses.some(c=>c.id===root.TEACHER_CONFIG.courseId&&c.year===year&&c.term===term);
     let bridge=null,record=null,ready=false,applying=false,generation=0,savedGeneration=0,timer=null,writing=null,failed=false;
     let status,saveButton,reloadButton,workspace,demoStatus,demoButton,demoStarted=false,tools,scopeBadge;

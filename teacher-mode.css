@@ -2,9 +2,9 @@
 .teacher-mode{--bg:#f7f8f1;--ink:#1d3d34;--green:#286c51;--line:#dce4d7;background:var(--bg)}
 .teacher-mode>header{height:64px;background:var(--bg);padding:0 24px;border-bottom:1px solid var(--line);gap:16px}
 .teacher-header-identity{display:flex;align-items:center;gap:20px;min-width:0}
-.teacher-header-identity .brand{font-size:21px;white-space:nowrap}
-.teacher-header-identity .brand span{background:#e4f0b6;font-weight:500;padding:4px 8px;margin-left:8px}
-.teacher-header-identity .teacher-scope-badge{margin:0;padding:5px 12px;border-radius:20px;background:#edf2e5;border-color:#dce4d7;color:#526b58;font-size:12px;font-weight:500;white-space:nowrap}
+.teacher-header-identity .brand{display:inline-flex;align-items:center;font-size:21px;line-height:1;white-space:nowrap}
+.teacher-header-identity .brand span{display:inline-flex;align-items:center;justify-content:center;height:24px;line-height:1;background:#e4f0b6;font-weight:500;padding:4px 8px;margin-left:8px}
+.teacher-header-identity .teacher-scope-badge{height:30px;line-height:1;justify-content:center;margin:0;padding:5px 12px;border-radius:20px;background:#edf2e5;border-color:#dce4d7;color:#526b58;font-size:12px;font-weight:500;white-space:nowrap}
 .teacher-mode>header nav{gap:8px}
 .teacher-mode>header nav>.button{background:transparent;border-color:transparent;color:#617667;border-radius:9px;padding:7px 12px}
 .teacher-mode>header nav>.button:hover{background:#edf2e5;color:#286c51}
