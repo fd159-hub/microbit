@@ -2,6 +2,8 @@
     'use strict';
     const query=new URLSearchParams(location.search),active=!!root.TEACHER_CONFIG?.hosted&&root.TEACHER_CONFIG.page==='lesson';
     if(!active){root.TeacherLesson={active:false};return;}
+    // Apps Script 舊頁可能仍含上一版內嵌 CSS；與本版工具一起載入相符的外觀。
+    const teacherStyle=document.createElement('link');teacherStyle.rel='stylesheet';teacherStyle.href='https://fd159-hub.github.io/microbit/teacher-mode.css?v=header-20261204-2';document.head.append(teacherStyle);
     const term=root.TEACHER_CONFIG.term||'上',year=Number(root.TEACHER_CONFIG.year),classId=root.TEACHER_CONFIG.classId,valid=TeacherCatalog.validScope(year,classId,term)&&TeacherCatalog.courses.some(c=>c.id===root.TEACHER_CONFIG.courseId&&c.year===year&&c.term===term);
     let bridge=null,record=null,ready=false,applying=false,generation=0,savedGeneration=0,timer=null,writing=null,failed=false;
     let status,saveButton,reloadButton,workspace,demoStatus,demoButton,demoStarted=false,tools,scopeBadge;
@@ -53,10 +55,13 @@
         bridge=api;workspace=document.querySelector('.workspace');document.body.classList.add('teacher-mode');
         tools=document.createElement('details');tools.className='teacher-tools';
         const summary=document.createElement('summary');summary.className='button';summary.textContent='課堂工具';
-        const panel=document.createElement('div');panel.className='teacher-tools-panel';
+        const panel=document.createElement('div');panel.className='teacher-tools-panel';panel.hidden=true;
+        tools.addEventListener('toggle',()=>{panel.hidden=!tools.open;summary.setAttribute('aria-expanded',String(tools.open));});
+        summary.setAttribute('aria-expanded','false');
         const scope=document.createElement('strong');scope.textContent=valid?`${year}${term} · ${classId} 班`:'教師模式';
         scopeBadge=document.createElement('button');scopeBadge.type='button';scopeBadge.className='teacher-scope-badge';scopeBadge.textContent=scope.textContent;scopeBadge.addEventListener('click',()=>{tools.open=!tools.open;});
-        document.querySelector('.topline h1').append(scopeBadge);
+        const identity=document.createElement('div');identity.className='teacher-header-identity';
+        const brand=document.querySelector('header .brand');brand.querySelector('span').textContent='互動教室';brand.before(identity);identity.append(brand,scopeBadge);
         status=document.createElement('span');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
         const manage=document.createElement('a');manage.className='button';manage.textContent='班級進度';manage.target='_top';manage.href=TeacherClient.route('dashboard',{year:String(valid?year:115),term:valid?term:'上',class:valid?classId:'601'});
         manage.addEventListener('click',event=>{if(ready&&savedGeneration<generation){event.preventDefault();flush().then(ok=>{if(ok)say('已同步，請再按一次「班級進度」返回。');});}});
