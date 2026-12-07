@@ -48,7 +48,7 @@ const GUIDE_STEPS = [
         "數學"
       ]
     ],
-    "hint": "布林值只有真（true）和假（false）。這個積木每次各以一半機會抽出其中一個，就像擲硬幣。",
+    "hint": "需要在兩種結果中隨機選一個，且機會各半，就用這塊積木。點上方「看圖操作」，看看真與假怎麼決定走哪一條路。",
     "code": "input.onButtonPressed(Button.A, function () {\n    if (Math.randomBoolean()) {\n    } else {\n    }\n})\n",
     "image": "assets/12coin/step-2.png",
     "visual": "<p class=\"hint\">隨機布林值只有「真」和「假」兩種結果。</p>"

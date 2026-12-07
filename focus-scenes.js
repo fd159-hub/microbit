@@ -4,6 +4,13 @@
     const make=(kind,caption,action,data={})=>({kind,caption,action,...data});
     function build(topic,options={}){
         const f=(caption,action,data={})=>make(topic,caption,action,data);
+        if(topic==='coinBoolean')return [
+            f('布林值只有兩種：真或假。隨機布林值每次抽一種，機會各半。','看抽到真',{result:null}),
+            f('抽到真，執行「如果」裡的積木。','再擲一次',{result:true}),
+            f('又抽到真也可以。每一擲都重新抽，結果不必輪流。','看抽到假',{result:true}),
+            f('抽到假，執行「否則」裡的積木。','什麼時候用？',{result:false}),
+            f('兩種結果、機會各半，可以用隨機布林值。猜拳有三種結果，用隨機取數 1 到 3。','回到 MakeCode',{compare:true})
+        ];
         if(topic==='count')return [f('先按 A，讓倒數開始。','按 A',{index:null}),...Array.from({length:5},(_,i)=>f(`第 ${i+1} 輪：index 是 ${i}。`,i===4?'數一數跑了幾輪':'再跑一輪',{index:i,value:5-i})),f('從 0 到 4，一共跑了 5 輪。','回到 MakeCode',{index:4,value:1,summary:true})];
         if(topic==='lamp')return [
             f('開關是 0，現在燈是暗的。','拍一下',{memory:0,lit:false}),
