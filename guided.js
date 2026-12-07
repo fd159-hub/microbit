@@ -7,7 +7,8 @@ const KEY=`microbit${COURSE_ID}-guided-v1`;
 const ORIGIN='https://makecode.microbit.org';
 let current=0,checked=[];
 // 由官方 renderblocks 產生並隨網站保存，離線仍可看圖。
-const images=new Map(Array.from({length:GUIDE_STEPS.length-1},(_,i)=>[i+1,COURSE_ID==='09'?`assets/step-${i+1}.png`:`assets/${COURSE_ID}/step-${i+1}.png`]));
+const images=new Map(Array.from({length:GUIDE_STEPS.length-1},(_,i)=>[i+1,GUIDE_STEPS[i+1].image??(COURSE_ID==='09'?`assets/step-${i+1}.png`:`assets/${COURSE_ID}/step-${i+1}.png`)]));
+if(GUIDE_STEPS[0].image)images.set(0,GUIDE_STEPS[0].image);
 // MakeCode 官方 controller 協定：內嵌完整編輯器由本頁提供本機專案儲存。
 // 僅接受指定 iframe 與官方 origin，不向外部服務同步學生程式。
 const PROJECT_KEY=teacherContext?teacherContext.projectKey(COURSE_ID):`microbit${COURSE_ID}-makecode-projects-v1`;
@@ -72,7 +73,7 @@ function renderImage(){
         $('renderStatus').textContent='官方積木圖';
     }else{
         $('officialBlocks').removeAttribute('src');
-        $('renderStatus').textContent=s.code?'位置示意 · 請保留 assets 資料夾':'看圖，跟著做。';
+        $('renderStatus').textContent=s.imageCaption||(s.code&&COURSE_ID!=='11rps'?'位置示意 · 請保留 assets 資料夾':'看圖，跟著做。');
     }
 }
 function show(i){if(!Number.isInteger(i)||i<0||i>unlockedStep())return;current=i;const s=GUIDE_STEPS[i];$('stepNumber').textContent=`STEP ${String(i+1).padStart(2,'0')} / ${String(GUIDE_STEPS.length).padStart(2,'0')}`;$('stepTitle').textContent=s.title;$('instruction').textContent=s.action;$('categoryPath').replaceChildren(...s.paths.map(([color,name])=>{const span=document.createElement('span');span.className=`chip ${color}`;span.textContent=name;return span;}));$('fallbackBlocks').innerHTML=s.visual;$('checkText').textContent=s.check;$('stepCheck').checked=checked.includes(i);$('stepHint').textContent=s.hint;$('counter').textContent=`${i+1} / ${GUIDE_STEPS.length}`;updateControls();window.ConceptAids?.show(COURSE_ID,current);window.LearningAids?.show(COURSE_ID,current);$('guideScroll').scrollTop=0;renderImage();save();}
@@ -88,11 +89,13 @@ $('stepCheck').addEventListener('change',()=>{
 $('layoutToggle').addEventListener('click',()=>{const compact=document.body.classList.toggle('compact');$('layoutToggle').textContent=compact?'恢復左右對照':'教學放大';$('layoutToggle').setAttribute('aria-pressed',String(compact));});
 $('originalCode').textContent=fullProgram;
 $('resetGuide').addEventListener('click',()=>{checked=[];show(0);$('storageStatus').textContent='已清除步驟勾選，右側 MakeCode 專案不受影響。';});
+const usesMakeCodeDemo=['11rps','12coin'].includes(COURSE_ID);
 const isCompass=['11','12'].includes(COURSE_ID);
 const isFoundation=['01','02','03','04','05','06','07','08advanced'].includes(COURSE_ID);
-const demo=isFoundation?createFoundationModel(COURSE_ID):isCompass?createCompassModel():COURSE_ID==='10'?createRecordModel():COURSE_ID==='08'?createClapModel():createBlowModel();
-if(!isFoundation&&!isCompass&&COURSE_ID!=='10')for(let i=0;i<25;i++){const p=document.createElement('span');p.className='pixel';$('demoGrid').append(p);}
+const demo=usesMakeCodeDemo?null:isFoundation?createFoundationModel(COURSE_ID):isCompass?createCompassModel():COURSE_ID==='10'?createRecordModel():COURSE_ID==='08'?createClapModel():createBlowModel();
+if(!usesMakeCodeDemo&&!isFoundation&&!isCompass&&COURSE_ID!=='10')for(let i=0;i<25;i++){const p=document.createElement('span');p.className='pixel';$('demoGrid').append(p);}
 function renderDemo(){
+    if(usesMakeCodeDemo)return;
     if(isFoundation){
         $('demoAction').textContent=describeFoundationAction(demo.trace[demo.position]);
         $('demoStatus').textContent=(demo.trace.length?`動作 ${demo.position+1} / ${demo.trace.length}`:'先選一種操作')+(COURSE_ID==='08advanced'?` · 觸發總次數 ${demo.count} · 餘數 ${demo.remainder}`:'');
@@ -113,7 +116,9 @@ function renderDemo(){
     }
     [...$('demoGrid').children].forEach((p,i)=>p.classList.toggle('on',demo.pixels[i]));$('demoGrid').setAttribute('aria-label',`目前 ${demo.pixels.filter(Boolean).length} 顆 LED 亮起`);
 }
-if(isFoundation){
+if(usesMakeCodeDemo){
+    // 本課使用右側 MakeCode 模擬器。
+}else if(isFoundation){
     document.querySelectorAll('[data-demo-event]').forEach(button=>button.addEventListener('click',()=>{demo.run(button.dataset.demoEvent);renderDemo();}));
     $('demoNext').addEventListener('click',()=>{demo.next();renderDemo();});
     $('demoReset').addEventListener('click',()=>{demo.reset();renderDemo();});
@@ -129,7 +134,7 @@ if(isFoundation){
         $('fallbackBlocks').addEventListener('click',ev=>{
             if(ev.target.id!=='loadFoundation')return;
             $('makecode').contentWindow.postMessage({type:'pxteditor',id:crypto.randomUUID(),action:'importproject',project:JSON.parse(JSON.stringify(FOUNDATION_PROJECT)),response:true},ORIGIN);
-            $('foundationStatus').textContent='已送出 L11 基礎專案，請確認右側出現羅盤積木後再打勾。';
+            $('foundationStatus').textContent='已送出 L13 基礎專案，請確認右側出現羅盤積木後再打勾。';
         });
     }
 }else if(COURSE_ID==='10'){
@@ -167,15 +172,15 @@ function clearUsage(resetId,announce=false){
     try{
         const keys=Array.from({length:localStorage.length},(_,i)=>localStorage.key(i));
         for(const key of keys){
-            if(/^microbit\d{2}(?:advanced)?-(guided|makecode-projects)-v\d+$/.test(key)||['microbit-classroom-v1','microbit-actual-lessons-v1'].includes(key))localStorage.removeItem(key);
+            if(/^microbit\d{2}(?:advanced|rps|coin)?-(guided|makecode-projects)-v\d+$/.test(key)||['microbit-classroom-v1','microbit-actual-lessons-v1'].includes(key))localStorage.removeItem(key);
         }
         if(announce)localStorage.setItem(RESET_SIGNAL,resetId);
     }catch{storageCleared=false;}
     checked=[];current=0;show(0);
-    demo.reset();renderDemo();
+    demo?.reset();renderDemo();
     if($('trace'))$('trace').replaceChildren();
     if($('sound')){$('sound').value='180';$('soundValue').textContent='180';}
-    if(!isFoundation&&!isCompass)$('demoStatus').textContent=COURSE_ID==='10'?'開機：三個欄位已建立，尚無紀錄。':COURSE_ID==='08'?'開機：開關 = 0，燈是熄滅的。':'開機空白，先按 A。';
+    if(!usesMakeCodeDemo&&!isFoundation&&!isCompass)$('demoStatus').textContent=COURSE_ID==='10'?'開機：三個欄位已建立，尚無紀錄。':COURSE_ID==='08'?'開機：開關 = 0，燈是熄滅的。':'開機空白，先按 A。';
     $('storageStatus').textContent='';
     $('editorSaveStatus').textContent='正在開啟空白練習區…';
     $('clearStatus').textContent=storageCleared?'已清除本站各課進度與積木。':'已重設目前畫面，但瀏覽器未允許清除存檔。';
