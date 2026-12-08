@@ -89,7 +89,7 @@ $('stepCheck').addEventListener('change',()=>{
 $('layoutToggle').addEventListener('click',()=>{const compact=document.body.classList.toggle('compact');$('layoutToggle').textContent=compact?'恢復左右對照':'教學放大';$('layoutToggle').setAttribute('aria-pressed',String(compact));});
 $('originalCode').textContent=fullProgram;
 $('resetGuide').addEventListener('click',()=>{checked=[];show(0);$('storageStatus').textContent='已清除步驟勾選，右側 MakeCode 專案不受影響。';});
-const usesMakeCodeDemo=['11rps','12coin'].includes(COURSE_ID);
+const usesMakeCodeDemo=['11rps','12coin','13time','14potato'].includes(COURSE_ID);
 const isCompass=['11','12'].includes(COURSE_ID);
 const isFoundation=['01','02','03','04','05','06','07','08advanced'].includes(COURSE_ID);
 const demo=usesMakeCodeDemo?null:isFoundation?createFoundationModel(COURSE_ID):isCompass?createCompassModel():COURSE_ID==='10'?createRecordModel():COURSE_ID==='08'?createClapModel():createBlowModel();
@@ -134,7 +134,7 @@ if(usesMakeCodeDemo){
         $('fallbackBlocks').addEventListener('click',ev=>{
             if(ev.target.id!=='loadFoundation')return;
             $('makecode').contentWindow.postMessage({type:'pxteditor',id:crypto.randomUUID(),action:'importproject',project:JSON.parse(JSON.stringify(FOUNDATION_PROJECT)),response:true},ORIGIN);
-            $('foundationStatus').textContent='已送出 L13 基礎專案，請確認右側出現羅盤積木後再打勾。';
+            $('foundationStatus').textContent='已送出 L15 基礎專案，請確認右側出現羅盤積木後再打勾。';
         });
     }
 }else if(COURSE_ID==='10'){
@@ -172,7 +172,7 @@ function clearUsage(resetId,announce=false){
     try{
         const keys=Array.from({length:localStorage.length},(_,i)=>localStorage.key(i));
         for(const key of keys){
-            if(/^microbit\d{2}(?:advanced|rps|coin)?-(guided|makecode-projects)-v\d+$/.test(key)||['microbit-classroom-v1','microbit-actual-lessons-v1'].includes(key))localStorage.removeItem(key);
+            if(/^microbit\d{2}(?:advanced|rps|coin|time|potato)?-(guided|makecode-projects)-v\d+$/.test(key)||['microbit-classroom-v1','microbit-actual-lessons-v1'].includes(key))localStorage.removeItem(key);
         }
         if(announce)localStorage.setItem(RESET_SIGNAL,resetId);
     }catch{storageCleared=false;}

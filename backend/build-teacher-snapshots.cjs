@@ -9,7 +9,7 @@ for(const c of catalog.courses){
   if(n===c.steps.length)code=full;
   else switch(c.id){
    case '12coin':code=n===1?'':n===3?s[1].replace(/\}\)\s*$/,'')+s[2].split('function () {')[1]:s[n-1];break;
-   case '11rps':case '01':case '04':code=s[n-1];break;
+   case '14potato':case '13time':case '11rps':case '01':case '04':code=s[n-1];break;
    case '02':code=n<=4?s[n-1]:join(s[3],s[4],n>=6?s[5]:'');break;
    case '03':code=n<=3?s[n-1]:join(s[2],s[3]);break;
    case '05':code=join(n>=2?s[1]:'',n>=3?s[2]:'',n>=4?s[3]:'',n>=5?s[n>=6?5:4]:'');break;
@@ -30,4 +30,4 @@ assert(data['10'].codes[2].includes('setColumnTitles'));assert(!data['10'].codes
 assert(data['07'].codes[6].includes('for ('));assert(data['07'].codes[6].includes('Go!'));
 fs.writeFileSync(path.join(root,'teacher-snapshots.js'),`(function(root){'use strict';const data=${JSON.stringify(data)};root.TeacherSnapshots={project(courseId,count,scope){const lesson=data[courseId];if(!lesson||!Number.isInteger(count)||count<0||count>=lesson.codes.length)throw Error('示範進度不正確');const name='L'+lesson.label+' '+lesson.title+' · '+scope.year+scope.term+' '+scope.classId+'班 · 已完成'+count+'步';const dependencies={core:'*',radio:'*',microphone:'*'};if(courseId==='10'&&count>=1)dependencies.datalogger='*';return {header:{name,target:'microbit',targetVersion:'9.0.12',editor:'blocksprj',meta:{},pubId:'',pubCurrent:false},text:{'main.blocks':'', 'main.ts':lesson.codes[count]||'', 'pxt.json':JSON.stringify({name,dependencies,files:['main.blocks','main.ts'],preferredEditor:'blocksprj'})}};}};})(window);\n`);
 for(const c of catalog.courses){const file=path.join(root,`lesson${c.id}.html`);let html=fs.readFileSync(file,'utf8');if(!html.includes('src="teacher-snapshots.js'))html=html.replace('<script src="teacher-lesson.js"','<script src="teacher-snapshots.js" defer></script><script src="teacher-lesson.js"');fs.writeFileSync(file,html);}
-console.log('PASS: 15 courses; '+Object.values(data).reduce((n,x)=>n+x.codes.length,0)+' cumulative checkpoints; full programs match lesson source.');
+console.log('PASS: 17 courses; '+Object.values(data).reduce((n,x)=>n+x.codes.length,0)+' cumulative checkpoints; full programs match lesson source.');

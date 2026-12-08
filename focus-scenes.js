@@ -4,6 +4,24 @@
     const make=(kind,caption,action,data={})=>({kind,caption,action,...data});
     function build(topic,options={}){
         const f=(caption,action,data={})=>make(topic,caption,action,data);
+        if(topic==='potatoLoop')return [
+            f('假設這局抽到 5，先檢查 5 大於 0。','跑第一輪',{count:5,phase:'繼續'}),
+            f('次數減成 4，等 1 秒，再回去檢查。','跑到最後一輪',{count:4,phase:'再檢查'}),
+            f('剩 1，大於 0，還要跑最後一輪。','減到 0',{count:1,phase:'繼續'}),
+            f('雖然已經減到 0，這一輪仍要等完 1 秒。','再檢查一次',{count:0,phase:'等 1 秒'}),
+            f('0 不大於 0，離開迴圈，才顯示骷髏。','回到 MakeCode',{count:0,phase:'顯示骷髏'})
+        ];
+        if(topic==='elapsedTime')return [
+            f('按 A 時，板子記下從開機到現在的時間。','按 B',{label:'開始',value:'10000 ms'}),
+            f('按 B 時讀到 17100 毫秒。這是從開機算起的時間。','兩次相減',{label:'按 B 時',value:'17100 ms'}),
+            f('相減後才得到這一局經過的時間。','回到 MakeCode',{label:'經過時間',value:'17100 − 10000 = 7100 ms'})
+        ];
+        if(topic==='timeError')return [
+            f('6900 毫秒就按 B，比目標早 100 毫秒。','算早按的分數',{label:'早按',value:'6900 − 7000 = −100'}),
+            f('取絕對值只看差多少，分數是 100。','換成晚按',{label:'早按的分數',value:'|−100| = 100'}),
+            f('7100 毫秒才按 B，比目標晚 100 毫秒。','比較分數',{label:'晚按',value:'7100 − 7000 = 100'}),
+            f('早按和晚按都差 100 毫秒，分數一樣。','回到 MakeCode',{label:'距離 7 秒',value:'|100| = 100'})
+        ];
         if(topic==='coinBoolean')return [
             f('布林值只有兩種：真或假。隨機布林值每次抽一種，機會各半。','看抽到真',{result:null}),
             f('抽到真，執行「如果」裡的積木。','再擲一次',{result:true}),

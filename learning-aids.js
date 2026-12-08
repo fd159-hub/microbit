@@ -10,6 +10,9 @@
         scope(inside){const trace=[];for(let i=0;i<5;i++){trace.push('顯示 '+(5-i));if(inside)trace.push('清空');}if(!inside)trace.push('清空');return trace;}
     };
     const topics={
+        potatoLoop:{answer:"每輪先判斷次數是否大於 0。成立才執行減 1 和暫停。最後一輪會照常暫停一秒，下一次檢查到 0 就離開迴圈。"},
+        elapsedTime:{answer:"A 記下起點，B 記下當下。相減後才是這一局經過的時間。"},
+        timeError:{answer:"分數只看離 7000 毫秒多遠。取絕對值後，早按和晚按相同時間會同分。"},
         coinBoolean:{answer:"用在需要隨機做二選一，而且兩邊機會相同的情境，例如決定人頭或背面、隨機選先手。若要判斷是否按下按鈕，要讀取按鈕狀態。若有三種結果，改用隨機取數。"},
         count:{title:'0 到 4，為什麼做五次？',intro:'index 是這一輪的編號；畫面顯示的數字是 5 − index。它們不是同一件事。',question:'最後一輪為什麼顯示 1，而不是 0？',answer:'index 只走到 4，5 − 4 = 1。若走到 5，才會多出第六輪的 0。'},
         scope:{title:'放在迴圈裡、外，差在哪？',intro:'同一塊「清空畫面」，放的位置不同，執行次數就不同。',question:'想倒數全部結束後才清空，應該放哪裡？',answer:'放在索引迴圈外面、A 事件裡面，五輪結束後只清空一次。'},
@@ -30,6 +33,8 @@
         '08advanced':{1:['modulo'],2:['modulo'],3:['modulo'],4:['modulo'],5:['modulo'],6:['modulo'],7:['modulo']},
         '09':{2:['gates'],3:['gates'],4:['coordinates'],5:['gates'],6:['coordinates'],7:['gates','coordinates']},
         '10':{1:['log'],2:['log'],3:['log'],4:['log'],5:['log'],6:['log'],7:['log']},
+        '14potato':{2:['potatoLoop'],3:['potatoLoop']},
+        '13time':{2:['elapsedTime'],3:['timeError']},
         '12coin':{2:['coinBoolean'],3:['coinBoolean']},
         '11':{1:['mode'],2:['mode'],3:['mode'],7:['mode']},
         '12':{1:['treasure'],2:['treasure'],3:['treasure'],4:['distance'],5:['distance','treasure'],6:['treasure'],7:['treasure'],8:['treasure'],9:['distance','treasure']}
