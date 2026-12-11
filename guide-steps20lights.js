@@ -189,10 +189,10 @@ const GUIDE_STEPS = [
     "visual": "<p class=\"hint\">積木圖暫時無法載入，請在 MakeCode 對照操作指令。</p>"
   },
   {
-    "title": "兩台一起玩 123木頭人",
-    "action": "把兩份程式分別下載到兩台板子。發令端按 A 設為「可走」，玩家前進。按 B 設為「停止」，玩家原地停住。",
-    "hint": "玩家出局後，按重設鍵重新開始。",
-    "check": "玩家端能跟著切換狀態，在「停止」時明顯晃動會出局",
+    "title": "多人一起玩 123木頭人",
+    "action": "一台 micro:bit 裝發令端程式，其餘每台裝同一份玩家端程式。一人按 A 發出「可走」，按 B 發出「停止」，大家一起玩。",
+    "hint": "同組的發令端和玩家端用相同的廣播群組。多組同時玩時，每組用不同的群組號碼。出局後可按重設鍵再玩。",
+    "check": "同組每台玩家端都會跟著切換狀態，在「停止」時晃動的玩家會出局",
     "paths": [],
     "code": "let 變動幅度 = 0\nlet 狀態 = 0\nlet 可走 = 1\nlet 停止 = 2\nradio.setGroup(1)\nradio.onReceivedNumber(function (收到的數字) {\n    狀態 = 收到的數字\n})\nbasic.forever(function () {\n    if (狀態 == 可走) {\n        basic.showIcon(IconNames.Yes)\n    } else if (狀態 == 停止) {\n        basic.showIcon(IconNames.No)\n    }\n})\nbasic.forever(function () {\n    if (狀態 == 停止) {\n        變動幅度 = Math.abs(input.acceleration(Dimension.Strength) - 1000)\n        if (變動幅度 > 100) {\n            game.gameOver()\n        }\n    }\n})\n",
     "image": "assets/20lights/step-8.png?v=statue-state-1",
