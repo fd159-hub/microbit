@@ -9,7 +9,7 @@ for(const c of catalog.courses){
   if(n===c.steps.length)code=full;
   else switch(c.id){
    case '12coin':code=n===1?'':n===3?s[1].replace(/\}\)\s*$/,'')+s[2].split('function () {')[1]:s[n-1];break;
-   case '17bomb':case '16catch':case '15tug':case '14potato':case '13time':case '11rps':case '01':case '04':code=s[n-1];break;
+   case '20lights':case '17bomb':case '16catch':case '15tug':case '14potato':case '13time':case '11rps':case '01':case '04':code=s[n-1];break;
    case '02':code=n<=4?s[n-1]:join(s[3],s[4],n>=6?s[5]:'');break;
    case '03':code=n<=3?s[n-1]:join(s[2],s[3]);break;
    case '05':code=join(n>=2?s[1]:'',n>=3?s[2]:'',n>=4?s[3]:'',n>=5?s[n>=6?5:4]:'');break;

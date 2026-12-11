@@ -88,8 +88,9 @@ $('stepCheck').addEventListener('change',()=>{
 });
 $('layoutToggle').addEventListener('click',()=>{const compact=document.body.classList.toggle('compact');$('layoutToggle').textContent=compact?'恢復左右對照':'教學放大';$('layoutToggle').setAttribute('aria-pressed',String(compact));});
 $('originalCode').textContent=fullProgram;
+if($('controllerCode'))$('controllerCode').textContent=controllerProgram;
 $('resetGuide').addEventListener('click',()=>{checked=[];show(0);$('storageStatus').textContent='已清除步驟勾選，右側 MakeCode 專案不受影響。';});
-const usesMakeCodeDemo=['11rps','12coin','13time','14potato','15tug','16catch','17bomb'].includes(COURSE_ID);
+const usesMakeCodeDemo=['11rps','12coin','13time','14potato','15tug','16catch','17bomb','20lights'].includes(COURSE_ID);
 const isCompass=['11','12'].includes(COURSE_ID);
 const isFoundation=['01','02','03','04','05','06','07','08advanced'].includes(COURSE_ID);
 const demo=usesMakeCodeDemo?null:isFoundation?createFoundationModel(COURSE_ID):isCompass?createCompassModel():COURSE_ID==='10'?createRecordModel():COURSE_ID==='08'?createClapModel():createBlowModel();
