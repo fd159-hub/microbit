@@ -4,6 +4,16 @@
     const make=(kind,caption,action,data={})=>({kind,caption,action,...data});
     function build(topic,options={}){
         const f=(caption,action,data={})=>make(topic,caption,action,data);
+        if(topic==='catchCenter')return [
+            f('一共有五欄。從左向右數 0、1、2、3、4。','亮點移到中央',{x:1,result:'先等一下'}),
+            f('亮點到了 x＝2，現在按 A 可以加 1 分。','試試在右側按 A',{x:2,result:'加 1 分'}),
+            f('亮點在 x＝3 時按 A，遊戲就結束。','回到 MakeCode',{x:3,result:'遊戲結束'})
+        ];
+        if(topic==='catchSpeed')return [
+            f('開局沒有得分，每次移動等 500 毫秒。','抓準一次',{score:0}),
+            f('得 1 分後，每次少等 10 毫秒。','再抓準一次',{score:1}),
+            f('「縮短時間」累加到 20，每次只等 480 毫秒。','回到 MakeCode',{score:2})
+        ];
         if(topic==='tugRounding')return [
             f('繩索是 2，亮點在中央。','按 B 一次',{rope:2,x:2}),
             f('繩索變成 2.1，四捨五入仍是 2。','再拉幾次',{rope:2.1,x:2}),

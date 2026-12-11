@@ -1,7 +1,8 @@
 (function(root){
     'use strict';
     const $=id=>document.getElementById(id),M=root.LearningModels;
-    const titles={tugRounding:"按了，亮點為什麼沒動？",potatoLoop:"歸零後，哪一刻才停？",elapsedTime:"為什麼要把兩個時間相減？",timeError:"早按、晚按，分數一樣嗎？",coinBoolean:"真、假是什麼？什麼時候用？",count:'按一下，跑一輪',scope:'清空放在哪裡？',sound:'下一塊，要等嗎？',lamp:'拍一下，記住亮暗',modulo:'每 3 次，重新輪一圈',gates:'這一次，能移動嗎？',coordinates:'往上，y 要怎麼變？',log:'按一次，多一筆',mode:'板子轉了，記錄有更新嗎？',distance:'差幾度，才算找到？',treasure:'找到之後，還要做什麼？',compassAnd:'兩關都通過，才算「且」',compassOr:'走任一條路，就是「或」'};
+    const stableTopics=new Set(["tugRounding","catchCenter","catchSpeed"]);
+    const titles={catchCenter:"哪一欄才是正中央？",catchSpeed:"為什麼得分越多跑越快？",tugRounding:"按了，亮點為什麼沒動？",potatoLoop:"歸零後，哪一刻才停？",elapsedTime:"為什麼要把兩個時間相減？",timeError:"早按、晚按，分數一樣嗎？",coinBoolean:"真、假是什麼？什麼時候用？",count:'按一下，跑一輪',scope:'清空放在哪裡？',sound:'下一塊，要等嗎？',lamp:'拍一下，記住亮暗',modulo:'每 3 次，重新輪一圈',gates:'這一次，能移動嗎？',coordinates:'往上，y 要怎麼變？',log:'按一次，多一筆',mode:'板子轉了，記錄有更新嗎？',distance:'差幾度，才算找到？',treasure:'找到之後，還要做什麼？',compassAnd:'兩關都通過，才算「且」',compassOr:'走任一條路，就是「或」'};
     const blockNames={potatoLoop:"重複判斷 次數 > 0",elapsedTime:"運行時間（ms）− 開始",timeError:"（結束 − 7000）的絕對值",coinBoolean:"隨機布林值 → 如果／否則",count:'index 從 0 到 4',scope:'迴圈外的清空畫面',sound:'直到結束／背景播放',lamp:'開關設為 1／0',modulo:'觸發總次數除以 3 的餘數',gates:'音量 > 180 → LED 亮著？',coordinates:'點亮 x、y − 1',log:'log data：Boy = 1',mode:'重複無限次裡讀取方位',distance:'絕對值 < 20',treasure:'如果出現 = 1 → 分數改變 1',compassAnd:'方位 ≥ 下界 且 方位 ≤ 上界',compassOr:'方位 ≥ 355 或 方位 ≤ 5'};
     const fonts={
         '1':['00100','01100','00100','00100','01110'],'2':['01110','10001','00110','01000','11111'],'3':['11110','00001','01110','00001','11110'],'4':['10010','10010','11111','00010','00010'],'5':['11111','10000','11110','00001','11110'],
@@ -17,6 +18,16 @@
     const gate=(label,yes)=>`<div class="fp-gate ${yes===true?'passed':yes===false?'blocked':'waiting'}"><b>${yes===true?'✓':yes===false?'✕':'·'}</b><span>${label}</span></div>`;
     function compass(angle,low,high){const p=a=>[120+78*Math.sin(a*Math.PI/180),120-78*Math.cos(a*Math.PI/180)],a=p(low),b=p(high);return `<svg class="fp-compass" viewBox="0 0 240 240" role="img" aria-label="朝向 ${angle} 度"><circle cx="120" cy="120" r="78" fill="none" stroke="#d9e6de" stroke-width="19"/><path d="M${a[0]} ${a[1]} A78 78 0 0 1 ${b[0]} ${b[1]}" fill="none" stroke="#62a681" stroke-width="19"/><g fill="#466654" font-size="14" text-anchor="middle"><text x="120" y="18">北 0°</text><text x="217" y="125">東</text><text x="120" y="237">南</text><text x="23" y="125">西</text></g><g transform="rotate(${angle} 120 120)"><path d="M120 49 L112 120 L128 120 Z" fill="#cc6544"/><path d="M120 190 L112 120 L128 120 Z" fill="#b5c9bd"/></g><circle cx="120" cy="120" r="6" fill="#264d40"/></svg>`;}
     function visual(s){
+        if(s.kind==='catchCenter'){
+            const cells=Array.from({length:25},(_,i)=>i===10+s.x);
+            return '<div class="fp-pair fp-catch-center">'+board('亮點 x＝'+s.x,cells,{x:2,y:2})+
+                '<div class="fp-reading">'+chip('亮點位置','x＝'+s.x)+chip('結果',s.result)+'</div></div>';
+        }
+        if(s.kind==='catchSpeed'){
+            const reduction=s.score*10;
+            return '<div class="fp-pair fp-catch-speed">'+chip('縮短時間（毫秒）',reduction)+
+                chip('等待（500 − '+reduction+' 毫秒）',500-reduction)+'</div>';
+        }
         if(s.kind==='tugRounding'){
             const cells=Array.from({length:25},(_,i)=>i===10+s.x);
             return '<div class="fp-pair">'+board('亮點 x＝'+s.x,cells)+
@@ -64,8 +75,10 @@
         $('focusTitle').textContent=titles[id];$('focusNotes').open=false;
         const caption=$('focusCaption');
         caption.replaceChildren();
-        caption.classList.toggle('fp-caption-stack',id==='tugRounding');
-        if(id==='tugRounding'){
+        const reserveLayout=stableTopics.has(id);
+        dialog.classList.toggle('fp-stable-scenes',reserveLayout);
+        caption.classList.toggle('fp-caption-stack',reserveLayout);
+        if(reserveLayout){
             // 依目前寬度容納最長的字幕，換幕時沿用同一塊顯示空間。
             for(const scene of scenes){
                 const sizingText=document.createElement('span');
@@ -88,7 +101,7 @@
         const blockName=blockNames[topic];
         $('focusConnection').hidden=!last||!blockName;
         $('focusConnection').textContent=blockName?'回 MakeCode 找這一塊：'+blockName:'';
-        const notes=$('focusNotes'),reserveNotes=topic==='tugRounding';
+        const notes=$('focusNotes'),reserveNotes=stableTopics.has(topic);
         notes.hidden=!last&&!reserveNotes;
         notes.style.visibility=reserveNotes&&!last?'hidden':'';
         if(reserveNotes&&!last)notes.open=false;

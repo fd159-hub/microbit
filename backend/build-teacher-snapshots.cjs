@@ -9,7 +9,7 @@ for(const c of catalog.courses){
   if(n===c.steps.length)code=full;
   else switch(c.id){
    case '12coin':code=n===1?'':n===3?s[1].replace(/\}\)\s*$/,'')+s[2].split('function () {')[1]:s[n-1];break;
-   case '15tug':case '14potato':case '13time':case '11rps':case '01':case '04':code=s[n-1];break;
+   case '16catch':case '15tug':case '14potato':case '13time':case '11rps':case '01':case '04':code=s[n-1];break;
    case '02':code=n<=4?s[n-1]:join(s[3],s[4],n>=6?s[5]:'');break;
    case '03':code=n<=3?s[n-1]:join(s[2],s[3]);break;
    case '05':code=join(n>=2?s[1]:'',n>=3?s[2]:'',n>=4?s[3]:'',n>=5?s[n>=6?5:4]:'');break;
@@ -22,7 +22,9 @@ for(const c of catalog.courses){
    case '11':code=n>=7?full:join(n>=2?'let 模式 = 0\nlet 方位 = 0':'',n>=3?s[2]:'',n>=4?s[n-1]:'');break;
    case '12':{const base=clean(vm.runInContext('FOUNDATION_PROJECT.text["main.ts"]',ctx));code=join(base,n>=2?'let 出現 = 0\nlet 分數 = 0\nlet 寶物 = 0':'',n>=3?s[2]:'',n>=4?s[Math.min(n-1,5)]:'',n>=7?s[n-1]:'');break;}
   }
-  new vm.Script(code,{filename:`L${c.id}-completed-${n}`});snap.push(code||'');
+  // Node 只檢查 JavaScript 語法。快照仍保留 MakeCode 的 LED 精靈型別。
+  const syntaxSource=code.replace(/^let 亮點: game\.LedSprite = null$/gm,'let 亮點 = null');
+  new vm.Script(syntaxSource,{filename:`L${c.id}-completed-${n}`});snap.push(code||'');
  }
  assert.equal(snap.at(-1),full);data[c.id]={label:c.label,title:c.title,codes:snap};
 }
