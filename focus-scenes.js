@@ -4,6 +4,11 @@
     const make=(kind,caption,action,data={})=>({kind,caption,action,...data});
     function build(topic,options={}){
         const f=(caption,action,data={})=>make(topic,caption,action,data);
+        if(topic==='tugRounding')return [
+            f('繩索是 2，亮點在中央。','按 B 一次',{rope:2,x:2}),
+            f('繩索變成 2.1，四捨五入仍是 2。','再拉幾次',{rope:2.1,x:2}),
+            f('繩索到 2.6，亮點移到 x＝3，變數仍保留 2.6。','回到 MakeCode',{rope:2.6,x:3})
+        ];
         if(topic==='potatoLoop')return [
             f('假設這局抽到 5，先檢查 5 大於 0。','跑第一輪',{count:5,phase:'繼續'}),
             f('次數減成 4，等 1 秒，再回去檢查。','跑到最後一輪',{count:4,phase:'再檢查'}),

@@ -42,7 +42,7 @@ const GUIDE_STEPS=[
       ]
     ],
     "check": "A 事件裡只有「模式設為 1」",
-    "hint": "這個事件稍後也要保留到 L16。",
+    "hint": "這個事件稍後也要保留到 L17。",
     "visual": "<div class=\"block basic\">按 A，切換到羅盤</div>",
     "code": "input.onButtonPressed(Button.A, function () {\n    模式 = 1\n})"
   },
@@ -123,7 +123,7 @@ const GUIDE_STEPS=[
     "code": "if (方位 >= 355 || 方位 <= 5) {\n    basic.showString(\"N\")\n} else {\n    basic.clearScreen()\n}"
   },
   {
-    "title": "測試完成，準備接 L16",
+    "title": "測試完成，準備接 L17",
     "action": "按 A，試 90°、180°、270°、0°，再試 45°。",
     "paths": [
       [
@@ -132,8 +132,8 @@ const GUIDE_STEPS=[
       ]
     ],
     "check": "四個正方向有字母，45° 空白；我已保存作品",
-    "hint": "L16 保留這套羅盤，再加 B 抓寶與 Logo 計分。可在下一課載入相同的 L15 基礎積木。",
-    "visual": "<div class=\"block basic\">測試完成，準備接 L16</div>",
+    "hint": "L17 保留這套羅盤，再加 B 抓寶與 Logo 計分。可在下一課載入相同的 L16 基礎積木。",
+    "visual": "<div class=\"block basic\">測試完成，準備接 L17</div>",
     "code": "input.onButtonPressed(Button.A, function () {\n    模式 = 1\n})\nlet 模式 = 0\n模式 = 0\nlet 方位 = 0\nbasic.forever(function () {\n    if (模式 == 1) {\n        方位 = input.compassHeading()\n        if (方位 >= 85 && 方位 <= 95) {\n            basic.showString(\"E\")\n        } else if (方位 >= 175 && 方位 <= 185) {\n            basic.showString(\"S\")\n        } else if (方位 >= 265 && 方位 <= 275) {\n            basic.showString(\"W\")\n        } else if (方位 >= 355 || 方位 <= 5) {\n            basic.showString(\"N\")\n        } else {\n            basic.clearScreen()\n        }\n    }\n})\n"
   }
 ];

@@ -114,6 +114,7 @@ files['/learning-aids.js']='learning-aids.js';
 files['/learning-aids.css']='learning-aids.css';
 files['/focus-scenes.js']='focus-scenes.js';
 files['/focus-player.js']='focus-player.js';
+files['/assets/microbit-board.svg']='assets/microbit-board.svg';
 for(const name of ['lesson11rps.html','lessons11rps.js','guide-steps11rps.js','assets/cover/lesson-rps.svg'])files['/'+name]=name;
 for(const name of ['paper-clean','scissors-clean','rock-clean','shake-clean','sound-detail','step-2','step-4','step-5','tone-paper','tone-scissors','tone-rock','reset-official','full-tones']){
  const file='assets/11rps/'+name+'.png';
@@ -123,4 +124,5 @@ for(const name of ['lesson12coin.html','lessons12coin.js','guide-steps12coin.js'
 for(const name of ['lesson13time.html','lessons13time.js','guide-steps13time.js','assets/cover/lesson-seven.svg',...Array.from({length:4},(_,i)=>'assets/13time/step-'+(i+1)+'.png')])files['/'+name]=name;
 for(const name of ['lesson14potato.html','lessons14potato.js','guide-steps14potato.js','assets/cover/lesson-potato.svg',...Array.from({length:4},(_,i)=>'assets/14potato/step-'+(i+1)+'.png')])files['/'+name]=name;
 const mime = {'.svg':'image/svg+xml','.png':'image/png','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
+for(const name of ['lesson15tug.html','lessons15tug.js','guide-steps15tug.js','assets/cover/lesson-tug.svg','assets/15tug/plot-unrounded.png',...Array.from({length:4},(_,i)=>'assets/15tug/step-'+(i+1)+'.png')])files['/'+name]=name;
 http.createServer((req,res)=>{const name=files[decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname)];if(!name){res.writeHead(404);res.end('Not found');return;}fs.readFile(path.join(__dirname,name),(err,data)=>{if(err){res.writeHead(500);res.end('Read error');return;}res.writeHead(200,{'Content-Type':mime[path.extname(name)] || 'application/octet-stream','Cache-Control':'no-store'});res.end(data);});}).listen(4173,'127.0.0.1',()=>console.log('Local: http://127.0.0.1:4173'));

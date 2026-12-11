@@ -10,6 +10,7 @@
         scope(inside){const trace=[];for(let i=0;i<5;i++){trace.push('顯示 '+(5-i));if(inside)trace.push('清空');}if(!inside)trace.push('清空');return trace;}
     };
     const topics={
+        tugRounding:{answer:'繩索保存小數位置，四捨五入用來選最接近的 LED 欄位。'},
         potatoLoop:{answer:"每輪先判斷次數是否大於 0。成立才執行減 1 和暫停。最後一輪會照常暫停一秒，下一次檢查到 0 就離開迴圈。"},
         elapsedTime:{answer:"A 記下起點，B 記下當下。相減後才是這一局經過的時間。"},
         timeError:{answer:"分數只看離 7000 毫秒多遠。取絕對值後，早按和晚按相同時間會同分。"},
@@ -34,6 +35,7 @@
         '09':{2:['gates'],3:['gates'],4:['coordinates'],5:['gates'],6:['coordinates'],7:['gates','coordinates']},
         '10':{1:['log'],2:['log'],3:['log'],4:['log'],5:['log'],6:['log'],7:['log']},
         '14potato':{2:['potatoLoop'],3:['potatoLoop']},
+        '15tug':{3:['tugRounding']},
         '13time':{2:['elapsedTime'],3:['timeError']},
         '12coin':{2:['coinBoolean'],3:['coinBoolean']},
         '11':{1:['mode'],2:['mode'],3:['mode'],7:['mode']},
