@@ -4,6 +4,11 @@
     const make=(kind,caption,action,data={})=>({kind,caption,action,...data});
     function build(topic,options={}){
         const f=(caption,action,data={})=>make(topic,caption,action,data);
+        if(topic==='bombTransfer')return [
+            f('左邊還剩 7 次，右邊是 −1，正在等接收。','搖晃左邊',{left:7,right:-1}),
+            f('左邊送出 7，再設回 −1。右邊收到 7。','右邊倒數一次',{left:-1,right:7}),
+            f('右邊繼續倒數到 6。左邊維持待機。','回到 MakeCode',{left:-1,right:6})
+        ];
         if(topic==='catchCenter')return [
             f('一共有五欄。從左向右數 0、1、2、3、4。','亮點移到中央',{x:1,result:'先等一下'}),
             f('亮點到了 x＝2，現在按 A 可以加 1 分。','試試在右側按 A',{x:2,result:'加 1 分'}),

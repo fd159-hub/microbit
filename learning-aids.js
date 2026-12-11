@@ -10,6 +10,7 @@
         scope(inside){const trace=[];for(let i=0;i<5;i++){trace.push('顯示 '+(5-i));if(inside)trace.push('清空');}if(!inside)trace.push('清空');return trace;}
     };
     const topics={
+        bombTransfer:{answer:'傳送端送出剩餘次數後改成 −1。接收端把收到的數字存進自己的剩餘次數，再繼續倒數。'},
         catchCenter:{answer:'五欄的中間是第 3 欄，x 座標從 0 起算，所以中央是 x＝2。'},
         catchSpeed:{answer:'「縮短時間」記的是少等多久。這個數值越大，500 減掉它後就越小。'},
         tugRounding:{answer:'繩索保存小數位置，四捨五入用來選最接近的 LED 欄位。'},
@@ -39,6 +40,7 @@
         '14potato':{2:['potatoLoop'],3:['potatoLoop']},
         '15tug':{3:['tugRounding']},
         '16catch':{3:['catchCenter'],5:['catchSpeed']},
+        '17bomb':{4:['bombTransfer'],5:['bombTransfer']},
         '13time':{2:['elapsedTime'],3:['timeError']},
         '12coin':{2:['coinBoolean'],3:['coinBoolean']},
         '11':{1:['mode'],2:['mode'],3:['mode'],7:['mode']},

@@ -1,17 +1,17 @@
 const fullProgram=LESSONS[0].code;
 const GUIDE_STEPS=[
   {
-    "title": "從 L17 的羅盤接著做",
-    "action": "按下方「載入 L17 基礎積木」，或在右側匯入你保存的 L17 作品。",
+    "title": "從 L18 的羅盤接著做",
+    "action": "按下方「載入 L18 基礎積木」，或在右側匯入你保存的 L18 作品。",
     "paths": [
       [
         "input",
         "輸入"
       ]
     ],
-    "check": "右側已有 L17：兩個變數、A 事件與羅盤迴圈",
-    "hint": "載入會另建基礎專案；此課與 L17 的作品分開保存。先等右側編輯器完成載入。",
-    "visual": "<div class=\"prep-flow\"><div><b>保留 L17</b><p>A → 電子羅盤</p></div><div><b>新增 L18</b><p>B → 尋寶<br>Logo → 計分</p></div></div><button id=\"loadFoundation\" class=\"button primary\" type=\"button\">載入 L17 基礎積木</button><p id=\"foundationStatus\" role=\"status\"></p>"
+    "check": "右側已有 L18：兩個變數、A 事件與羅盤迴圈",
+    "hint": "載入會另建基礎專案；此課與 L18 的作品分開保存。先等右側編輯器完成載入。",
+    "visual": "<div class=\"prep-flow\"><div><b>保留 L18</b><p>A → 電子羅盤</p></div><div><b>新增 L19</b><p>B → 尋寶<br>Logo → 計分</p></div></div><button id=\"loadFoundation\" class=\"button primary\" type=\"button\">載入 L18 基礎積木</button><p id=\"foundationStatus\" role=\"status\"></p>"
   },
   {
     "title": "增加出現、分數、寶物",
@@ -64,7 +64,7 @@ const GUIDE_STEPS=[
       ]
     ],
     "check": "畫面上有兩個重複無限次：模式 1 羅盤、模式 2 抓寶",
-    "hint": "不要把 L17 的模式 1 改成 2；兩段功能要一起保留。",
+    "hint": "不要把 L18 的模式 1 改成 2；兩段功能要一起保留。",
     "visual": "<div class=\"block basic\">另外新增一個無限迴圈</div>",
     "code": "basic.forever(function () {\n    if (模式 == 2) {\n    }\n})"
   },

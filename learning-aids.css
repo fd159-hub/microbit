@@ -11,13 +11,13 @@
     animation: none;
 }
 .fp-catch-center,
-.fp-catch-speed {
+.fp-number-pair {
     display: grid;
 }
 .fp-catch-center {
     grid-template-columns: minmax(0, 255px) minmax(0, 176px);
 }
-.fp-catch-speed {
+.fp-number-pair {
     grid-template-columns: repeat(2, minmax(0, 200px));
 }
 .fp-catch-center .fp-board {
@@ -28,7 +28,7 @@
     min-width: 0;
 }
 .fp-catch-center .fp-memory,
-.fp-catch-speed .fp-memory {
+.fp-number-pair .fp-memory {
     min-width: 0;
     padding-inline: 8px;
 }
