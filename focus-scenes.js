@@ -5,10 +5,10 @@
     function build(topic,options={}){
         const f=(caption,action,data={})=>make(topic,caption,action,data);
         if(topic==='redMotion')return [
-            f('綠燈可以移動，程式跳過加速度判斷。','切到紅燈',{light:'綠燈',strength:1120,change:null}),
-            f('紅燈時靜止，讀到 1000，和基準相差 0。','看看剛好差 100',{light:'紅燈',strength:1000,change:0}),
-            f('1100 和 1000 相差 100。剛好 100，仍能繼續玩。','看看讀數低於 1000',{light:'紅燈',strength:1100,change:100}),
-            f('880 和 1000 相差 120。紅燈時差值超過 100，就出局。','回到 MakeCode',{light:'紅燈',strength:880,change:120})
+            f('「可走」時可以移動，程式跳過加速度判斷。','切換到「停止」',{state:'可走',strength:1120,change:null}),
+            f('「停止」時保持靜止，讀到 1000，和基準相差 0。','看看剛好差 100',{state:'停止',strength:1000,change:0}),
+            f('1100 和 1000 相差 100。剛好 100，仍能繼續玩。','看看讀數低於 1000',{state:'停止',strength:1100,change:100}),
+            f('880 和 1000 相差 120。「停止」時差值超過 100，就出局。','回到 MakeCode',{state:'停止',strength:880,change:120})
         ];
         if(topic==='bombTransfer')return [
             f('左邊還剩 7 次，右邊是 −1，正在等接收。','搖晃左邊',{left:7,right:-1}),

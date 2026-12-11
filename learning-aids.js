@@ -10,7 +10,7 @@
         scope(inside){const trace=[];for(let i=0;i<5;i++){trace.push('顯示 '+(5-i));if(inside)trace.push('清空');}if(!inside)trace.push('清空');return trace;}
     };
     const topics={
-        redMotion:{answer:'靜止時的強度約是 1000 mg。絕對值把偏高和偏低都換成差距。只有紅燈時才比較，而且差距必須大於 100 才出局。'},
+        redMotion:{answer:'靜止時的強度約是 1000 mg。絕對值把偏高和偏低都換成差距。只有「狀態」等於「停止」時才比較，而且差距必須大於 100 才出局。'},
         bombTransfer:{answer:'傳送端送出剩餘次數後改成 −1。接收端把收到的數字存進自己的剩餘次數，再繼續倒數。'},
         catchCenter:{answer:'五欄的中間是第 3 欄，x 座標從 0 起算，所以中央是 x＝2。'},
         catchSpeed:{answer:'「縮短時間」記的是少等多久。這個數值越大，500 減掉它後就越小。'},
