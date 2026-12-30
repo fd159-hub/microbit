@@ -48,7 +48,29 @@
             message($('cloudStatus'),'已讀取雲端進度');
         }catch(error){message($('cloudStatus'),error.message,true);if(error.code==='SESSION')showLogin();}finally{if(version===loadVersion)setBusy(false);}
     }
-    async function openDashboard(){ $('dashboard').hidden=false;await loadScope(); }
+    function addScoreEntry(){
+        // The teacher service renders the existing management link only for the authorized account.
+        const manager=document.querySelector('header a[href$="?manage=1"]');
+        if(!manager || $('scoreEntry'))return;
+        const header=manager.closest('header');
+        header.style.flexWrap='wrap';
+        header.style.gap='12px';
+        const actions=document.createElement('nav');
+        actions.setAttribute('aria-label','教師工具');
+        Object.assign(actions.style,{display:'flex',flexWrap:'wrap',gap:'10px',alignItems:'center',marginLeft:'auto'});
+        const score=document.createElement('a');
+        score.id='scoreEntry';
+        score.className='button primary';
+        score.href='https://script.google.com/macros/s/AKfycbzQZxdy29tZ2j4Uv0nFuAFJTTtj5uglwIJIFzjsV-qLVWocDnCZMlSrhtLc3nKt1PXz/exec?teacher=1';
+        score.textContent='平時分數檢查系統';
+        score.target='_blank';
+        score.rel='noopener noreferrer';
+        const back=header.querySelector('a.button[href="index.html"]');
+        if(back)actions.append(back);
+        actions.append(manager,score);
+        header.append(actions);
+    }
+    async function openDashboard(){ addScoreEntry(); $('dashboard').hidden=false;await loadScope(); }
     const currentYear=new Date().getFullYear()-1911,configuredYear=Number(TEACHER_CONFIG.year||115);
     for(let year=115;year<=Math.min(999,Math.max(118,currentYear+2,configuredYear));year++)for(const term of ['上','下']){const option=document.createElement('option');option.value=String(year)+term;option.textContent=String(year)+term;$('schoolYear').append(option);}
     const proposed={year:configuredYear,term:TEACHER_CONFIG.term||'上',classId:TEACHER_CONFIG.classId||'601'};
